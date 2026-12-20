@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dealscope</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../logo.svg" alt="Dealscope" class="logo" width="101" height="28">
+    <nav id="tabs" aria-label="Dealscope">
+      <a href="#listings" data-tab="listings">Listings</a>
+      <a href="#numbers" data-tab="numbers">Your numbers</a>
+      <a href="#find" data-tab="find">Find listings</a>
+    </nav>
+    <span class="mute top-note">Estimates, not financial advice</span>
+  </header>
+
+  <main>
+    <section id="listings" class="tab" hidden>
+      <div class="intro split">
+        <div>
+          <h1 id="summary">No listings yet</h1>
+          <p class="quiet" id="summary-lead">Add listings and Dealscope scores each one with your numbers.</p>
+        </div>
+        <div class="row">
+          <button id="add" class="btn primary" type="button">Add a listing</button>
+          <label class="btn file-btn">Import a spreadsheet<input id="import" type="file" accept=".csv,text/csv"></label>
+          <button id="export" class="btn" type="button">Download results</button>
+        </div>
+      </div>
+      <div id="empty" class="card empty">
+        <h2>Score your first listings</h2>
+        <p class="quiet">Import a spreadsheet of listings (for example Redfin's <b>Download all</b> file under a search), add one by hand, or try made-up examples.</p>
+        <div class="row center"><button id="examples" class="btn primary" type="button">Try example listings</button></div>
+      </div>
+      <div id="table-wrap" class="card table-card" hidden>
+        <table>
+          <thead><tr><th>Listing</th><th class="r">Price</th><th class="r">Rent</th><th class="r">Cash flow</th><th class="r">Cash-on-cash</th><th class="r">Cap rate</th><th>Verdict</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="mute" id="foot" hidden>Click a listing for its deal sheet. Figures are estimates from your numbers; check them before you buy. <button id="clear" class="linkish" type="button">Remove all listings</button></p>
+    </section>
+
+    <section id="numbers" class="tab" hidden>
+      <div class="intro"><h1>Your numbers</h1><p class="quiet">Set them once. Every listing is scored again as you change them.</p></div>
+      <form id="numbers-form" class="numbers">
+        <fieldset class="card">
+          <legend>Financing</legend>
+          <label>Down payment <span class="suffix"><input name="downPct" type="number" step="0.5" min="0" max="100"><i>%</i></span></label>
+          <label>Interest rate <span class="suffix"><input name="ratePct" type="number" step="0.125" min="0" max="30"><i>%</i></span></label>
+          <label>Loan length <span class="suffix"><input name="years" type="number" step="1" min="1" max="40"><i>years</i></span></label>
+          <label>Closing costs <span class="suffix"><input name="closingPct" type="number" step="0.5" min="0" max="20"><i>% of price</i></span></label>
+        </fieldset>
+        <fieldset class="card">
+          <legend>Running costs</legend>
+          <div class="seg" role="radiogroup" aria-label="How to count running costs">
+            <label><input type="radio" name="costMode" value="simple"> One share of rent</label>
+            <label><input type="radio" name="costMode" value="detailed"> Line by line</label>
+          </div>
+          <div id="simple-costs">
+            <label>Everything but the mortgage <span class="hint">Taxes, insurance, repairs, vacancy and management together. Many investors start at 35 to 50%.</span><span class="suffix"><input name="costsPct" type="number" step="1" min="0" max="100"><i>% of rent</i></span></label>
+          </div>
+          <div id="detailed-costs" class="grid2">
+            <label>Vacancy <span class="suffix"><input name="vacancyPct" type="number" step="0.5" min="0" max="50"><i>% of rent</i></span></label>
+            <label>Management <span class="suffix"><input name="managementPct" type="number" step="0.5" min="0" max="50"><i>% of rent</i></span></label>
+            <label>Maintenance <span class="suffix"><input name="maintenancePct" type="number" step="0.5" min="0" max="50"><i>% of rent</i></span></label>
+            <label>Big repairs saved up <span class="suffix"><input name="capexPct" type="number" step="0.5" min="0" max="50"><i>% of rent</i></span></label>
+            <label>Property tax <span class="hint">Used when a listing has no tax figure.</span><span class="suffix"><input name="taxPct" type="number" step="0.05" min="0" max="10"><i>% of price a year</i></span></label>
+            <label>Insurance <span class="suffix"><input name="insurancePerYear" type="number" step="50" min="0"><i>$ a year</i></span></label>
+            <label>Utilities you pay <span class="suffix"><input name="utilitiesPerMonth" type="number" step="10" min="0"><i>$ a month</i></span></label>
+            <label>Other <span class="suffix"><input name="otherPerMonth" type="number" step="10" min="0"><i>$ a month</i></span></label>
+          </div>
+          <p class="hint">HOA fees come from each listing.</p>
+        </fieldset>
+        <fieldset class="card">
+          <legend>What counts as a pass</legend>
+          <p class="hint">Leave a box empty to switch that check off.</p>
+          <label>Cash flow at least <span class="suffix"><input name="minCashFlow" type="number" step="25"><i>$ a month</i></span></label>
+          <label>Cash-on-cash return at least <span class="suffix"><input name="minCashOnCash" type="number" step="0.5"><i>% a year</i></span></label>
+          <label>Cap rate at least <span class="suffix"><input name="minCapRate" type="number" step="0.25"><i>%</i></span></label>
+          <label>Debt service coverage at least <span class="hint">Lenders often want 1.2 or more.</span><span class="suffix"><input name="minDscr" type="number" step="0.05"><i>×</i></span></label>
+        </fieldset>
+        <fieldset class="card">
+          <legend>Rents by bedroom</legend>
+          <p class="hint">Typical rents in your area, used for listings without a rent. Leave empty to skip.</p>
+          <div class="grid2" id="beds"></div>
+        </fieldset>
+      </form>
+      <div class="row"><button id="reset-numbers" class="btn" type="button">Back to the starting numbers</button></div>
+    </section>
+
+    <section id="find" class="tab" hidden>
+      <div class="intro"><h1>Find listings</h1><p class="quiet">Pull for-sale listings and rent estimates from RentCast with your own key. Each search and each rent estimate is one request from your RentCast plan.</p></div>
+      <div id="no-server" class="card" hidden>
+        <h2>This needs the Dealscope server</h2>
+        <p class="quiet">Your RentCast key has to stay on a server you run, never in a web page. <a href="https://github.com/amancollective/dealscope#install-it">Run Dealscope</a> on your own computer or a server to search here. Until then, import a spreadsheet of listings on the Listings tab: everything else works without it.</p>
+      </div>
+      <div id="signin" class="card" hidden>
+        <form id="login-form" class="form">
+          <h2>Sign in</h2>
+          <p class="quiet" id="login-lead">Enter the Dealscope password.</p>
+          <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+          <p id="login-error" class="error" hidden></p>
+          <button class="btn primary">Sign in</button>
+        </form>
+      </div>
+      <div id="server-ui" hidden>
+        <div class="two">
+          <form id="search-form" class="card form">
+            <h2>Search an area</h2>
+            <div class="grid2">
+              <label>ZIP code <input name="zipCode" inputmode="numeric" maxlength="5" placeholder="62701"></label>
+              <label>or city and state <span class="pair"><input name="city" placeholder="Springfield"><input name="state" maxlength="2" placeholder="IL"></span></label>
+              <label>Highest price <span class="suffix"><input name="maxPrice" type="number" step="5000" min="0"><i>$</i></span></label>
+              <label>Bedrooms, at least <input name="minBeds" type="number" min="0" max="10"></label>
+              <label>Type <select name="propertyType"><option value="">Any</option><option>Single Family</option><option>Condo</option><option>Townhouse</option><option>Multi-Family</option><option>Manufactured</option></select></label>
+            </div>
+            <p class="error" id="search-error" hidden></p>
+            <div class="row"><button class="btn primary" name="go">Search</button><button class="btn" type="button" id="save-search">Save and watch daily</button></div>
+            <p class="hint" id="usage"></p>
+          </form>
+          <form id="settings-form" class="card form">
+            <h2>Settings</h2>
+            <label>RentCast API key <span class="hint" id="key-hint"></span><input name="rentcastKey" type="password" autocomplete="off" spellcheck="false"></label>
+            <label>RentCast requests allowed each month <span class="hint">Dealscope stops at this number, so you're never surprised by a bill.</span><input name="monthlyLimit" type="number" min="0" step="1"></label>
+            <label>Alert webhook <span class="hint">Optional. A Slack or Discord incoming webhook. Saved searches post here when a new listing passes.</span><input name="alertUrl" type="url" placeholder="https://hooks.slack.com/services/..."></label>
+            <p class="error" id="settings-error" hidden></p>
+            <div class="row"><button class="btn primary">Save settings</button><button class="btn" type="button" id="logout" hidden>Sign out</button></div>
+          </form>
+        </div>
+        <div class="card"><h2>Saved searches</h2><div id="searches" class="searches"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sheet" class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="sh-title"></h2><p class="mute" id="sh-sub"></p></div>
+      <div class="row no-print"><button id="sh-print" class="btn small" type="button">Print deal sheet</button><button id="sh-close" class="btn small" type="button">Close</button></div>
+    </div>
+    <div id="sh-body"></div>
+    <form id="edit-form" class="card form no-print">
+      <h3>Listing details</h3>
+      <div class="grid3">
+        <label class="wide">Address <input name="address" maxlength="200"></label>
+        <label>Price <span class="suffix"><input name="price" type="number" min="0" step="1000"><i>$</i></span></label>
+        <label>Rent <span class="hint" id="rent-hint"></span><span class="suffix"><input name="rent" type="number" min="0" step="25"><i>$ a month</i></span></label>
+        <label>HOA <span class="suffix"><input name="hoa" type="number" min="0" step="5"><i>$ a month</i></span></label>
+        <label>Property tax <span class="suffix"><input name="taxAnnual" type="number" min="0" step="50"><i>$ a year</i></span></label>
+        <label>Repairs before renting <span class="suffix"><input name="rehab" type="number" min="0" step="500"><i>$</i></span></label>
+        <label>Bedrooms <input name="beds" type="number" min="0" step="1"></label>
+        <label>Bathrooms <input name="baths" type="number" min="0" step="0.5"></label>
+        <label>Square feet <input name="sqft" type="number" min="0" step="10"></label>
+        <label class="wide">Link <input name="url" type="url" placeholder="https://"></label>
+        <label class="wide">Notes <textarea name="notes" rows="2" maxlength="2000"></textarea></label>
+      </div>
+      <div class="row"><button class="btn primary">Save</button><button class="btn" type="button" id="rent-estimate" hidden>Estimate rent with RentCast</button><button class="btn" type="button" id="remove">Remove listing</button></div>
+      <p class="error" id="edit-error" hidden></p>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

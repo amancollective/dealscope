@@ -1,0 +1,27 @@
+# Lets "Deploy to Render" set up the Dealscope server in a few clicks.
+# Saved searches are kept on a small disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: dealscope
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: dealscope-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DEALSCOPE_PASSWORD
+        generateValue: true
+      - key: DEALSCOPE_SECRET
+        generateValue: true
+      - key: DEALSCOPE_DATA_DIR
+        value: /var/data
+      - key: DEALSCOPE_TRUST_PROXY
+        value: "1"
+      - key: DEALSCOPE_RENTCAST_KEY
+        sync: false

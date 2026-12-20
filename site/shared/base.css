@@ -1,0 +1,27 @@
+@font-face { font-family: 'Archivo'; src: url('../fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --bg: #F7FAF8; --card: #FFFFFF; --soft: #EDF3EF; --line: #E0E9E3; --line2: #CFDCD4; --ink: #102A20; --body: #3A5247; --mute: #6F8579; --acc: #1E4D3B; --acc-h: #163D2E; --pass: #13A869; --pass-t: #0E7D4E; --watch: #B98400; --watch-t: #8A6200; --fail: #D2483E; --fail-t: #B23A31; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.55 'Archivo', system-ui, sans-serif; }
+h1, h2, h3 { margin: 0 0 8px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: 28px; } h2 { font-size: 19px; } h3 { font-size: 16px; }
+p { margin: 0 0 10px; }
+a { color: var(--acc); text-underline-offset: 3px; }
+.num, code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; font-variant-numeric: tabular-nums; }
+.quiet { color: var(--body); }
+.mute { color: var(--mute); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.btn { font: inherit; font-weight: 650; color: var(--ink); background: var(--card); border: 1px solid var(--line2); border-radius: 9px; padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--acc); }
+.btn.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
+.btn.primary:hover { background: var(--acc-h); }
+.btn.small { padding: 3px 10px; font-size: 14px; }
+.btn:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--pass); outline-offset: 2px; }
+input, select, textarea { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line2); border-radius: 8px; padding: 7px 10px; width: 100%; }
+input:focus, select:focus, textarea:focus { border-color: var(--acc); outline: none; box-shadow: 0 0 0 3px var(--soft); }
+label { display: grid; gap: 4px; font-weight: 600; font-size: 14.5px; }
+.hint { font-weight: 400; color: var(--mute); font-size: 13.5px; }
+.error { color: var(--fail-t); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; z-index: 10; max-width: 90vw; }

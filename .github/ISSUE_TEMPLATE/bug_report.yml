@@ -1,0 +1,35 @@
+name: Something's broken
+description: Dealscope isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - The calculations
+        - Importing listings
+        - RentCast listings and rents
+        - Saved searches and alerts
+        - Deal sheets
+        - The app
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Give the price, rent and assumptions you used, the figure Dealscope showed and the figure you expected. Never paste your RentCast key. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. GitHub Pages only, Node 22 on Render

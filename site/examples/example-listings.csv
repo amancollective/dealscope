@@ -1,0 +1,9 @@
+Address,City,State,Zip,Price,Rent,Beds,Baths,Square Feet,HOA/Month,Property Type,Notes
+12 Maple St,Springfield,IL,62701,210000,2100,3,2,1400,,Single Family,Made-up example
+4 Riverside Ct,Springfield,IL,62702,175000,1650,2,1,950,180,Condo,Made-up example
+9 Oak Ave,Springfield,IL,62701,295000,3100,4,2,2100,,Duplex,Made-up example: rent for both units
+31 Hillcrest Dr,Springfield,IL,62704,340000,2500,4,3,2300,,Single Family,Made-up example
+7 Elm Ct,Springfield,IL,62703,245000,2050,3,2,1650,95,Townhouse,Made-up example
+150 King St,Springfield,IL,62701,410000,4400,6,3,3300,,Triplex,Made-up example: rent for all three units
+3 Mill Rd,Springfield,IL,62707,160000,,2,1,1000,,Single Family,Made-up example: no rent yet
+88 Cedar Ln,Springfield,IL,62704,265000,,3,2,1500,,Single Family,Made-up example: no rent yet
